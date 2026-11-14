@@ -237,16 +237,16 @@ async function generateNetworthReport() {
   }
 
   // ========== Page 1: Networth Summary ==========
-  drawHeader("Networth & Investment Report");
+  drawHeader("Net Worth & Investment Report");
 
   sectionTitle("Assets");
   const assetItems = [
     ["Registered Retirement Savings", getVal("registered-retirement")],
-    ["TFSA Accounts", getVal("tfsa-accounts")],
-    ["Non-Registered Investments", getVal("non-registered-investments")],
+    ["Tax-Free Savings Accounts (TFSA)", getVal("tfsa-accounts")],
+    ["Non-Registered Savings & Investments", getVal("non-registered-investments")],
     ["Home Value", getVal("home-value")],
-    ["Other Properties", getVal("other-properties")],
-    ["Other Valuables", getVal("other-valuables")],
+    ["Other Real Estate", getVal("other-properties")],
+    ["Other Valuables and Assets", getVal("other-valuables")],
   ];
   let totalAssets = 0;
   assetItems.forEach(([label, val]) => {
@@ -300,12 +300,12 @@ async function generateNetworthReport() {
 
   sectionTitle(yearsNum + "-Year Investment Projection");
 
-  row("Starting Amount", fmt(startAmt));
-  row("Rate of Return", returnRate + "%");
-  row("Additional Contribution", fmt(contribution));
+  row("Starting Investment Amount", fmt(startAmt));
+  row("Expected Annual Rate of Return", returnRate + "%");
+  row("Regular Investment Contribution", fmt(contribution));
   row("Investment Period", yearsText);
-  row("Compound", compoundText);
-  row("Frequency", freqText);
+  row("Compounding Frequency", compoundText);
+  row("Contribution Schedule", freqText);
   y += 8;
 
   // Results from sidebar
@@ -409,7 +409,7 @@ async function generateNetworthReport() {
     // Check if we need a new page
     if (y + 250 > pageH - bottomMargin) {
       doc.addPage();
-      drawHeader("Networth & Investment Report");
+      drawHeader("Net Worth & Investment Report");
       y = topY;
     }
 
