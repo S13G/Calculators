@@ -194,13 +194,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const dropdownData = {
-    type: [
-      { label: "End amount", enabled: true },
-      { label: "Additional contribution", enabled: false },
-      { label: "Return rate", enabled: false },
-      { label: "Starting amount", enabled: false },
-      { label: "Investment length", enabled: false },
-    ],
     years: [
       "1 Year",
       "3 Years",
@@ -218,49 +211,6 @@ document.addEventListener("DOMContentLoaded", () => {
       "End of each year",
     ],
   };
-
-  // Build calculator type dropdown separately (has special rendering)
-  const typeBtn = document.getElementById("calculatorTypeBtn");
-  const typeList = document.getElementById("calculatorTypeOptions");
-  const typeDisplay = document.getElementById("calculatorTypeSelected");
-
-  if (typeBtn && typeList && typeDisplay) {
-    dropdownData.type.forEach((item) => {
-      const li = document.createElement("li");
-      li.className =
-        "px-4 py-2 rounded-lg text-sm font-medium flex items-center justify-between";
-      if (item.enabled) {
-        li.classList.add(
-          "hover:bg-white/20",
-          "cursor-pointer",
-          "transition-colors",
-          "text-slate-800",
-        );
-        li.innerHTML = item.label;
-        li.addEventListener("click", (e) => {
-          e.stopPropagation();
-          typeDisplay.textContent = item.label;
-          typeDisplay.style.color = "#111827";
-          closeList(typeList);
-        });
-      } else {
-        li.classList.add("opacity-40", "cursor-not-allowed", "text-slate-500");
-        li.innerHTML =
-          item.label +
-          ' <span class="ml-auto text-[10px] uppercase font-bold bg-red-100 text-red-500 px-2 py-0.5 rounded">Coming Soon</span>';
-      }
-      typeList.appendChild(li);
-    });
-
-    typeBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      // Close other dropdowns
-      dropdownConfigs.forEach((c) =>
-        closeList(document.getElementById(c.listId)),
-      );
-      toggleList(typeList);
-    });
-  }
 
   const dropdownConfigs = [
     {
@@ -318,7 +268,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (typeList) closeList(typeList);
       dropdownConfigs.forEach((other) => {
         if (other.listId !== config.listId)
           closeList(document.getElementById(other.listId));
@@ -331,7 +280,6 @@ document.addEventListener("DOMContentLoaded", () => {
     dropdownConfigs.forEach((c) =>
       closeList(document.getElementById(c.listId)),
     );
-    if (typeList) closeList(typeList);
   });
 
   // ========== 3. NETWORTH CALCULATION ==========
