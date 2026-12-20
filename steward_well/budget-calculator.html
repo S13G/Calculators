@@ -617,6 +617,7 @@
       }
     }
   </style>
+  <link href="css/calculators.css" rel="stylesheet" type="text/css">
 </head>
 
 <body class="min-h-screen bg-[#F1F5F3]" style="font-family: 'General Sans', sans-serif;">
@@ -740,13 +741,15 @@
     <div class="max-w-[90rem] w-full mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-left pt-40 pb-12 animate-fade-in">
         <!-- <h2 class="text-4xl md:text-7xl w-full lg:w-[55%] font-medium bg-gradient-to-r from-[#F1F5F3] to-[#bbf7d0] bg-clip-text text-transparent"> -->
-        <h2 class="text-4xl md:text-7xl w-full lg:w-[55%] font-medium bg-gradient-to-r from-[#dcfce7] to-[#86efac] bg-clip-text text-transparent">
+        <h2 class="calc-hero-title text-4xl md:text-7xl w-full lg:w-[55%] font-medium bg-gradient-to-r from-[#dcfce7] to-[#86efac] bg-clip-text text-transparent">
           Budget and<br />Cashflow Calculator
         </h2>
         <div class="opacity-70 lg:mt-3 mt-4 text-base lg:text-[1.2rem] w-full lg:w-[55%] text-white">
           This tool helps you see your cashflow clearly, set purposeful
-          allocations,<br />and view projections—simple budgeting that highlights
-          trends, flags<br />overspending, and shows progress toward your goals.
+          allocations,<br class="hidden lg:inline" />
+          and view projections—simple budgeting that highlights
+          trends, flags<br class="hidden lg:inline" />
+          overspending, and shows progress toward your goals.
         </div>
       </div>
     </div>
@@ -955,7 +958,7 @@
             </div>
             <button id="toggle-all-expenses"
               class="flex items-center gap-2 text-sm font-medium text-white/80 hover:text-white transition-colors duration-200 focus:outline-none">
-              <span id="toggle-all-expenses-text lg:block hidden">Expand all</span>
+              <span id="toggle-all-expenses-text">Expand all</span>
             </button>
           </div>
 
@@ -1164,7 +1167,7 @@
                 <div class="p-3">
                   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     <div class="input-group">
-                      <label class="block text-sm font-medium text-gray-300 mb-2">Student Loan
+                      <label class="block text-sm font-medium text-gray-300 mb-2">Student Loan</label>
                         <input type="number" id="student-loans"
                           class="input-field w-full pl-4 pr-4 py-3 border border-transparent hover:border-[#57f2a9] bg-[#dfece6] rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-primary input-glow transition-all duration-200"
                           placeholder="Enter amount" min="0" />
@@ -2166,6 +2169,7 @@
   <script src="data/province.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha384-Yv5O+t3uE3hunW8uyrbpPW3iw6/5/Y7HitWJBLgqfMoA36NogMmy+8wWZMpn3HWc" crossorigin="anonymous"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" crossorigin="anonymous"></script>
+  <script src="./js/number-input-guard.js"></script>
   <script src="./js/budget-calculator-script.js"></script>
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous" type="text/javascript"></script>
   <script src="js/webflow.js" type="text/javascript"></script>
