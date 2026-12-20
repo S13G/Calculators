@@ -4076,11 +4076,9 @@ document.addEventListener("DOMContentLoaded", () => {
       "https://stewardwellcapital.us14.list-manage.com/subscribe/post?u=060d01fcccabd39539e51f425&id=f1650c082d&f_id=009a5de1f0";
 
     try {
-      console.log(`Starting Mailchimp submission for: ${email}`);
 
       // Get the financial health tag
       const financialHealthTag = getFinancialHealthTag();
-      console.log(`Assigning financial health tag: ${financialHealthTag}`);
 
       // Create FormData for the Mailchimp submission
       const formData = new FormData();
@@ -4158,7 +4156,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const email = userEmailInput.value.trim();
-      console.log(`Email entered: ${email}`);
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
       if (!email || !emailRegex.test(email)) {
