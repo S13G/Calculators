@@ -33,38 +33,62 @@
     font-size: 16px;
   }
 
-  /* Help bubbles are centred on their icon, so icons near a screen edge pushed them off-screen.
-     On phones, drop the icon as the anchor and span the bubble across the field instead. */
-  .group:has(> [id$="ooltip"]),
-  .info-tooltip {
-    position: static;
-  }
+  /* The phone layout for help bubbles relies on :has(). Older browsers keep the desktop bubbles instead of
+     getting half of these rules. */
+  @supports selector(:has(*)) {
+    /* Help bubbles are centred on their icon, so icons near a screen edge pushed them off-screen.
+       On phones, drop the icon as the anchor and span the bubble across the field instead. */
+    .group:has(> [id$="ooltip"]),
+    .info-tooltip {
+      position: static;
+    }
 
-  .group > [id$="ooltip"],
-  .info-tooltip .tooltip-panel {
-    top: auto;
-    bottom: auto;
-    left: 1rem;
-    right: 1rem;
-    width: auto;
-    max-width: none;
-    margin: 0.25rem 0 0;
-    transform: none;
-  }
+    .group > [id$="ooltip"],
+    .info-tooltip .tooltip-panel {
+      top: auto;
+      bottom: auto;
+      left: 1rem;
+      right: 1rem;
+      width: auto;
+      max-width: none;
+      margin: 0.25rem 0 0;
+      transform: none;
+    }
 
-  /* The bubble now sits over its own field, so let taps pass through to the field underneath.
-     The doubled class outranks Tailwind's group-hover:pointer-events-auto, which is injected after this file. */
-  .group > [id$="ooltip"],
-  .group.group:hover > [id$="ooltip"],
-  .info-tooltip .tooltip-panel,
-  .info-tooltip:hover .tooltip-panel {
-    pointer-events: none;
-  }
+    /* The budget page's icon is a centring flex box, which would centre the bubble on top of the icon. */
+    .info-tooltip .tooltip-panel {
+      align-self: flex-start;
+      margin-top: 20px;
+    }
 
-  /* The pointer arrow no longer lines up with the icon once the bubble spans the field. */
-  .group > [id$="ooltip"] > div,
-  .info-tooltip .tooltip-panel::before,
-  .info-tooltip .tooltip-panel::after {
-    display: none;
+    /* The bubble now sits over its own field, so let taps pass through to the field underneath.
+       The doubled class outranks Tailwind's group-hover:pointer-events-auto, which is injected after this file. */
+    .group > [id$="ooltip"],
+    .group.group:hover > [id$="ooltip"],
+    .info-tooltip .tooltip-panel,
+    .info-tooltip:hover .tooltip-panel {
+      pointer-events: none;
+    }
+
+    /* The pointer arrow no longer lines up with the icon once the bubble spans the field. */
+    .group > [id$="ooltip"] > div,
+    .info-tooltip .tooltip-panel::before,
+    .info-tooltip .tooltip-panel::after {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  /* The net worth page hides the "Expand all" words below desktop width and shows only arrows.
+     Keep the words for screen readers so the button still says what it does. */
+  #toggle-all-expenses-text.hidden {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
