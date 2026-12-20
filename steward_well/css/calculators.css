@@ -1,15 +1,16 @@
 /* Shared layout fixes for the two calculator pages (budget, net worth and investment). */
 
-/* A closed option list kept its padding, margin and border, leaving a 26px hole under every dropdown field. */
+/* A closed option list still takes 18px (its padding and border) plus an 8px top margin, which left a hole
+   under every dropdown field. Pull the next element up by that 18px instead of removing the padding:
+   the budget page sizes an opening list from its measured height, so the padding has to stay. */
 #customProvinceOptions[style*="max-height: 0"],
 #customAgeOptions[style*="max-height: 0"],
 #customYearsOptions[style*="max-height: 0"],
 #customCompoundOptions[style*="max-height: 0"],
 #customCalculationTimeOptions[style*="max-height: 0"] {
   margin-top: 0;
-  padding-top: 0;
-  padding-bottom: 0;
-  border-width: 0;
+  margin-bottom: -18px;
+  pointer-events: none;
 }
 
 @media (max-width: 767px) {
