@@ -1,0 +1,408 @@
+/* Net worth and investment calculator page styles. Loaded before calculators.css. */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+  }
+
+  to {
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.6);
+  }
+}
+
+input {
+  -moz-appearance: textfield;
+  /* Firefox */
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  /* Chrome, Safari, Edge */
+  margin: 0;
+}
+
+.nav_cta {
+  background-color: #000;
+  background-image: linear-gradient(
+    135deg,
+    var(--base-color-brand--brand-green),
+    #16418a
+  );
+  color: var(--text-color--text-alternate);
+  text-align: center;
+  text-transform: uppercase;
+  border-radius: 0.4rem;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.5s;
+}
+
+.glass-effect {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.input-glow:focus {
+  box-shadow:
+    0 0 0 3px rgba(99, 102, 241, 0.1),
+    0 0 20px rgba(99, 102, 241, 0.2);
+}
+
+/* Calculator Dropdown Styles */
+.calculator-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.menu_links-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.nav_menu_link {
+  display: inline-block;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  min-width: 400px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  padding: 8px 0;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Dropdown styles for calculation frequency */
+#calculationFrequencyOptions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  max-width: 100%;
+  z-index: 50;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height 0.5s ease-in-out,
+    opacity 0.5s ease-in-out;
+  border-radius: 1rem;
+}
+
+#calculationFrequencyBtn {
+  width: 100%;
+  max-width: 100%;
+}
+
+.dropdown-content.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  animation: slideDown 0.3s ease-out;
+}
+
+.dropdown-item {
+  display: block;
+  padding: 12px 20px;
+  color: #374151;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #f3f4f6;
+  font-weight: 500;
+}
+
+.dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.dropdown-item:hover {
+  background-color: #f8fafc;
+  color: #6366f1;
+  transform: translateX(4px);
+}
+
+.dropdown-item.active {
+  background-color: #e0e7ff;
+  color: #6366f1;
+  font-weight: 600;
+}
+
+.calculator-dropdown:hover .dropdown-content {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav_menu_link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav_menu_link:hover {
+  color: #6366f1;
+}
+
+.dropdown-arrow {
+  display: inline-block;
+  margin-left: 6px;
+  transition: transform 0.3s ease;
+}
+
+.calculator-dropdown:hover .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+/* Background for the "Your Income" container */
+#annual-income-section .glass-effect {
+  background-color: #e6f2e6;
+  /* Soft Muted Green */
+}
+
+/* Background for the "Tax Deductions & Income Overview" container */
+#deductions-disposable-section {
+  background-color: white;
+  /* Light Airy Blue */
+}
+
+/* Background for the "Monthly Living Expenses" container */
+#living-expenses-section {
+  background-color: white;
+  /* Gentle Warm Sand */
+}
+
+/* We also need to adjust the text color for better readability on the new backgrounds */
+#main-calculator-card h1,
+#main-calculator-card h2,
+#main-calculator-card h3,
+#main-calculator-card p,
+#main-calculator-card label,
+#main-calculator-card button,
+#main-calculator-card span,
+#main-calculator-card div,
+#main-calculator-card a {
+  color: #0f172a;
+  /* A dark color like 'dark' from your tailwind config */
+}
+
+/* Make sure input fields have dark text too */
+.input-field,
+#dropdownSelected {
+  color: #0f172a !important;
+}
+
+.input-field {
+  background-color: #dfece6;
+}
+
+/* The dropdown list needs a background and dark text */
+#customProvinceOptions {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+#customProvinceOptions li:hover {
+  background-color: #f1f5f3;
+}
+
+/* Adjusting some specific elements that were styled for a dark background */
+.text-white {
+  color: #0f172a;
+}
+
+.text-white\/80 {
+  color: rgba(15, 23, 42, 0.8);
+}
+
+.text-gray-300 {
+  color: #475569;
+  /* A medium gray */
+}
+
+.text-red-400 {
+  color: #ef4444;
+  /* Keep error/deduction colors */
+}
+
+.text-green-400 {
+  color: #22c55e;
+  /* Keep income colors */
+}
+
+.text-blue-400 {
+  color: #3b82f6;
+  /* Keep monthly income colors */
+}
+
+.category-toggle:hover {
+  filter: brightness(0.95);
+}
+
+.tooltip-text {
+  color: #0f172a;
+  /* dark color */
+}
+
+/* Match budget calculator tooltip visual style */
+#tooltip,
+[id$="Tooltip"] {
+  background: #dbece6 !important;
+  color: #000 !important;
+  font-family: "General Sans", sans-serif;
+  font-weight: 400;
+}
+
+#tooltip > div,
+[id$="Tooltip"] > div {
+  border-top-color: #dbece6 !important;
+}
+
+#print-download-btn svg {
+  color: #fff !important;
+  stroke: #fff !important;
+}
+
+#print-download-btn path {
+  stroke: #fff !important;
+}
+
+/* Mobile responsive for dropdown */
+@media (max-width: 768px) {
+  .dropdown-content {
+    min-width: 280px;
+    left: 0;
+    width: 100%;
+  }
+
+  .menu_links-wrapper {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .lite-header {
+    display: block !important;
+  }
+
+  .dropdown-item {
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+
+  .dropdown-item > div > div:last-child {
+    font-size: 11px !important;
+  }
+
+  #main-calculator-card h2,
+  #main-calculator-card h3 {
+    letter-spacing: 0.025em;
+    /* Adjust as needed */
+  }
+}
+
+@media (max-width: 640px) {
+  .input-group.flex {
+    gap: 10px !important;
+    /* Reduce gap for very small screens */
+  }
+}
+
+@media (min-width: 992px) {
+  .lite-header {
+    display: none !important;
+  }
+}
+
+.coming-soon-badge {
+  background-color: #ef4444;
+  color: white;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 8px;
+  text-transform: uppercase;
+  font-weight: 700;
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1.4;
+}
+
+.nw-hero-section {
+  color: #fff;
+  background-color: #07341d;
+  background-image:
+    linear-gradient(#07341d40, #07341dbf),
+    url("../images/Office-Conversation-p-1080.jpeg");
+  background-position:
+    0 0,
+    50% 30%;
+  background-repeat: repeat, no-repeat;
+  background-size: auto, cover;
+  min-height: clamp(260px, 22vw, 420px);
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  z-index: 0;
+  padding-bottom: clamp(20px, 4vw, 80px);
+}
+
+#main-calculator-card {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(clamp(20px, 4vw, 80px) * -1);
+}
+
+@media (max-width: 640px) {
+  #main-calculator-card {
+    margin-top: -24px;
+  }
+}

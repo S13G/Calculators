@@ -120,6 +120,19 @@ const fillBudget = (province, income) => `
 
 const SCENARIOS = [
   {
+    name: "home: loads, mobile menu opens and a menu link closes it",
+    page: "index.html",
+    steps: `await wait(1500); document.querySelector(".nav_button").click(); await wait(900);
+      [...document.querySelectorAll(".nav_menu_link")].find((a) => a.getAttribute("href") === "#services").click();
+      await wait(2000);
+      window.__homeChecks = {
+        menuOpen: document.querySelector(".nav_button").classList.contains("w--open"),
+        libraries: [typeof jQuery, typeof Swiper, typeof Lenis],
+        slides: document.querySelectorAll(".swiper-slide").length,
+      };`,
+    extra: "window.__homeChecks",
+  },
+  {
     name: "budget: Ontario, 85000 income, typical expenses",
     page: "budget-calculator.html",
     steps: fillBudget("ON", 85000),
@@ -272,7 +285,8 @@ async function runScenario(scenario, port, origin) {
       pdf = describePdf(downloads);
     }
     const snapshot = await tab.run(SNAPSHOT);
-    return { ...snapshot, pdf, pageErrors: tab.errors };
+    const extra = scenario.extra ? await tab.run(scenario.extra) : null;
+    return { ...snapshot, extra, pdf, pageErrors: tab.errors };
   } finally {
     tab.close();
     rmSync(downloads, { recursive: true, force: true });

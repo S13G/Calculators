@@ -1,4 +1,30 @@
 {
+ "home: loads, mobile menu opens and a menu link closes it": {
+  "text": [
+   "+234 (0)81 5312 3489",
+   "© Copyright 2025. All Rights Reserved."
+  ],
+  "fields": {
+   "Full-name": "",
+   "Contact-email": "",
+   "EMAIL-4": "",
+   "FNAME-4": "",
+   "LNAME-4": ""
+  },
+  "charts": [],
+  "mailchimpPosts": [],
+  "extra": {
+   "menuOpen": false,
+   "libraries": [
+    "function",
+    "function",
+    "function"
+   ],
+   "slides": 4
+  },
+  "pdf": null,
+  "pageErrors": []
+ },
  "budget: Ontario, 85000 income, typical expenses": {
   "text": [
    "Under 35",
@@ -197,6 +223,7 @@
    }
   ],
   "mailchimpPosts": [],
+  "extra": null,
   "pdf": null,
   "pageErrors": []
  },
@@ -402,6 +429,7 @@
    }
   ],
   "mailchimpPosts": [],
+  "extra": null,
   "pdf": null,
   "pageErrors": []
  },
@@ -591,6 +619,7 @@
    }
   ],
   "mailchimpPosts": [],
+  "extra": null,
   "pdf": null,
   "pageErrors": []
  },
@@ -792,6 +821,7 @@
    }
   ],
   "mailchimpPosts": [],
+  "extra": null,
   "pdf": null,
   "pageErrors": []
  },
@@ -1003,6 +1033,7 @@
     "subscribe": "Subscribe"
    }
   ],
+  "extra": null,
   "pdf": {
    "file": "Steward Well Capital - Budget Report - <date>.pdf",
    "isPdf": true,
@@ -1071,6 +1102,7 @@
    }
   ],
   "mailchimpPosts": [],
+  "extra": null,
   "pdf": null,
   "pageErrors": []
  },
@@ -1135,6 +1167,7 @@
    }
   ],
   "mailchimpPosts": [],
+  "extra": null,
   "pdf": null,
   "pageErrors": []
  },
@@ -1209,6 +1242,7 @@
     "subscribe": "Subscribe"
    }
   ],
+  "extra": null,
   "pdf": {
    "file": "StewardWell-Report-<date>.pdf",
    "isPdf": true,
