@@ -1,6 +1,5 @@
-// Budget calculator, file 7 of 12: opening and closing the income, expense and dropdown sections.
-// Plain scripts sharing one global scope; budget-calculator.html loads them in this order:
-// state.js, formulas.js, elements.js, income-and-deductions.js, ui-updates.js, events.js, sections.js, projection-charts.js, results-panel.js, startup-and-email.js, pdf-report.js, deductions-visibility.js
+// Budget calculator: opening and closing the income, expense and dropdown sections.
+// One of the plain scripts that budget-calculator.html loads in a fixed order. They share one global scope.
 
 // Function to toggle category expansion/collapse
 function toggleCategory(categoryName) {
@@ -159,5 +158,3 @@ function toggleProvinceDropdown() {
     dropdownList.style.opacity = "1";
   }
 }
-
-// Initializes the application on DOM load.

@@ -1,14 +1,19 @@
 #!/usr/bin/env node
 // Regression check for the calculator pages.
 //
-// Opens each calculator in a headless Chromium-family browser, types fixed inputs, and compares everything the
-// page then shows (text with numbers, field values, chart data, the downloaded PDF) with tools/expected/pages.json.
-// Run it after any change to steward_well/. A difference means the page now behaves differently.
+// Opens the home page and both calculators in a headless Chromium-family browser, types fixed inputs, and compares
+// what comes out with tools/expected/pages.json. Run it after any change to steward_well/.
+//
+// Compared: every piece of text that contains a number, every field value, chart data, the words inside the
+// downloaded PDF, which controls are visible, which stylesheets loaded, and any failed request or script error.
+// Not compared: how the page looks (colours, spacing, layout) and wording that has no number in it.
+// So a pass means "the numbers and the plumbing are the same", not "the page looks the same".
 //
 //   node tools/verify-pages.mjs            compare with the saved results
 //   node tools/verify-pages.mjs --update   save the current results as the new expected ones
 //
-// Needs Node 22+ and Chrome, Brave, Edge or Chromium. Set BROWSER_PATH if it is not found.
+// Needs Node 22+, an internet connection (the pages load libraries from CDNs) and Chrome, Brave, Edge or
+// Chromium. Set BROWSER_PATH if the browser is not found.
 // The Mailchimp request is faked, so nothing is ever sent to the real mailing list.
 
 import { spawn } from "node:child_process";
@@ -100,7 +105,15 @@ const SNAPSHOT = `
       type: chart.config.type,
       data: chart.data.datasets.map((set) => set.data),
     }));
-    return { text, fields, charts, mailchimpPosts: window.__mailchimpPosts };
+    // A missing or empty stylesheet, or a hidden page, changes none of the text above, so record those too.
+    const stylesheets = [...document.styleSheets]
+      .filter((sheet) => sheet.href && new URL(sheet.href).origin === location.origin)
+      .map((sheet) => ({ file: new URL(sheet.href).pathname, hasRules: sheet.cssRules.length > 0 }));
+    const visibleControls = [...document.querySelectorAll("input[id], select[id], button[id], canvas[id]")]
+      .filter((el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden")
+      .map((el) => el.id);
+    const bodyOpacity = getComputedStyle(document.body).opacity;
+    return { text, fields, charts, stylesheets, visibleControls, bodyOpacity, mailchimpPosts: window.__mailchimpPosts };
   })()
 `;
 
@@ -122,11 +135,16 @@ const SCENARIOS = [
   {
     name: "home: loads, mobile menu opens and a menu link closes it",
     page: "index.html",
-    steps: `await wait(1500); document.querySelector(".nav_button").click(); await wait(900);
+    phone: true, // the menu button only exists at phone and tablet widths
+    steps: `await wait(1500); const menuButton = document.querySelector(".nav_button");
+      menuButton.click(); await wait(900);
+      const menuOpenedFirst = menuButton.classList.contains("w--open");
       [...document.querySelectorAll(".nav_menu_link")].find((a) => a.getAttribute("href") === "#services").click();
       await wait(2000);
       window.__homeChecks = {
-        menuOpen: document.querySelector(".nav_button").classList.contains("w--open"),
+        menuOpenedFirst,
+        menuOpen: menuButton.classList.contains("w--open"),
+        scrolledToServices: Math.abs(document.querySelector("#services").getBoundingClientRect().top) < 150,
         libraries: [typeof jQuery, typeof Swiper, typeof Lenis],
         slides: document.querySelectorAll(".swiper-slide").length,
       };`,
@@ -152,7 +170,15 @@ const SCENARIOS = [
   {
     name: "budget: expand all, collapse all",
     page: "budget-calculator.html",
-    steps: `${fillBudget("ON", 85000)} click("toggle-all-expenses"); await wait(900); click("toggle-all-expenses"); await wait(900);`,
+    steps: `${fillBudget("ON", 85000)}
+      const openSections = () => [...document.querySelectorAll(".expense-category .category-content")]
+        .filter((el) => el.getBoundingClientRect().height > 5).length;
+      const label = () => byId("toggle-all-expenses-text").textContent.trim();
+      const seen = [[label(), openSections()]];
+      click("toggle-all-expenses"); await wait(900); seen.push([label(), openSections()]);
+      click("toggle-all-expenses"); await wait(900); seen.push([label(), openSections()]);
+      window.__expandChecks = seen;`,
+    extra: "window.__expandChecks",
   },
   {
     name: "budget: email capture then PDF download",
@@ -213,6 +239,10 @@ async function startBrowser(profileDir) {
   ], { stdio: "ignore" });
   const portFile = join(profileDir, "DevToolsActivePort");
   for (let tries = 0; tries < 100 && !existsSync(portFile); tries++) await sleep(100);
+  if (!existsSync(portFile)) {
+    child.kill();
+    throw new Error(`The browser at ${path} did not start. Set BROWSER_PATH to a working Chrome, Brave or Edge.`);
+  }
   const port = readFileSync(portFile, "utf8").split("\n")[0];
   return { child, port };
 }
@@ -224,12 +254,27 @@ async function openTab(port) {
   let nextId = 0;
   const waiting = new Map();
   const errors = [];
+  const failedRequests = [];
+  const requestUrls = new Map();
+  // Local files are named by path alone so the random test port does not show up in the saved results.
+  const nameOf = (url) => (url.startsWith("http://127.0.0.1") ? new URL(url).pathname : url.split("?")[0]);
   socket.onmessage = ({ data }) => {
     const message = JSON.parse(data);
     if (message.id && waiting.has(message.id)) waiting.get(message.id)(message);
-    if (message.method === "Runtime.exceptionThrown") {
-      const details = message.params.exceptionDetails;
+    const { method, params } = message;
+    if (method === "Runtime.exceptionThrown") {
+      const details = params.exceptionDetails;
       errors.push((details.exception?.description || details.text).split("\n")[0]);
+    }
+    if (method === "Runtime.consoleAPICalled" && params.type === "error") {
+      errors.push(`console.error: ${params.args.map((arg) => arg.value ?? arg.description ?? "").join(" ").slice(0, 200)}`);
+    }
+    if (method === "Network.requestWillBeSent") requestUrls.set(params.requestId, params.request.url);
+    if (method === "Network.responseReceived" && params.response.status >= 400) {
+      failedRequests.push(`${params.response.status} ${nameOf(params.response.url)}`);
+    }
+    if (method === "Network.loadingFailed" && !params.canceled) {
+      failedRequests.push(`failed ${nameOf(requestUrls.get(params.requestId) || "unknown")}`);
     }
   };
   const send = (method, params = {}) =>
@@ -243,7 +288,7 @@ async function openTab(port) {
     if (failure) throw new Error(failure.exception?.description || failure.text);
     return reply.result.result.value;
   };
-  return { send, run, errors, close: () => socket.close() };
+  return { send, run, errors, failedRequests, close: () => socket.close() };
 }
 
 async function waitFor(check, what, timeoutMs = 40000) {
@@ -258,7 +303,12 @@ function describePdf(dir) {
   const [file] = readdirSync(dir).filter((name) => name.endsWith(".pdf"));
   if (!file) return null;
   const bytes = readFileSync(join(dir, file));
+  // jsPDF writes each piece of text as "(the text) Tj". The "Generated:" line carries the time, so leave it out.
+  const text = [...bytes.toString("latin1").matchAll(/\(((?:[^()\\]|\\.)*)\)\s*Tj/g)]
+    .map((match) => match[1])
+    .filter((item) => !item.startsWith("Generated:"));
   return {
+    text,
     // The file name carries today's date and time; keep only the fixed part.
     file: file.replace(/\d{4}-\d{2}-\d{2}(-\d{2}-\d{2}-\d{2})?/, "<date>"),
     isPdf: bytes.subarray(0, 5).toString() === "%PDF-",
@@ -271,7 +321,11 @@ async function runScenario(scenario, port, origin) {
   const downloads = mkdtempSync(join(tmpdir(), "calc-downloads-"));
   try {
     await tab.send("Runtime.enable");
+    await tab.send("Network.enable");
     await tab.send("Page.enable");
+    await tab.send("Emulation.setDeviceMetricsOverride", scenario.phone
+      ? { width: 390, height: 844, deviceScaleFactor: 1, mobile: true }
+      : { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
     await tab.send("Page.addScriptToEvaluateOnNewDocument", { source: BEFORE_PAGE_SCRIPTS });
     await tab.send("Page.setDownloadBehavior", { behavior: "allow", downloadPath: downloads });
     await tab.send("Page.navigate", { url: `${origin}/${scenario.page}` });
@@ -286,7 +340,7 @@ async function runScenario(scenario, port, origin) {
     }
     const snapshot = await tab.run(SNAPSHOT);
     const extra = scenario.extra ? await tab.run(scenario.extra) : null;
-    return { ...snapshot, extra, pdf, pageErrors: tab.errors };
+    return { ...snapshot, extra, pdf, pageErrors: tab.errors, failedRequests: tab.failedRequests };
   } finally {
     tab.close();
     rmSync(downloads, { recursive: true, force: true });
@@ -307,20 +361,26 @@ function firstDifference(expected, actual, path = "") {
 const profileDir = mkdtempSync(join(tmpdir(), "calc-browser-"));
 const server = await startServer();
 const origin = `http://127.0.0.1:${server.address().port}`;
-const browser = await startBrowser(profileDir);
 const results = {};
+let browser;
 try {
+  browser = await startBrowser(profileDir);
   for (const scenario of SCENARIOS) {
     process.stdout.write(`${scenario.name} ... `);
     results[scenario.name] = await runScenario(scenario, browser.port, origin);
     console.log("ran");
   }
+} catch (problem) {
+  console.error(`\nCould not finish the check: ${problem.message}`);
+  process.exitCode = 2;
 } finally {
-  browser.child.kill();
+  browser?.child.kill();
   server.close();
   await sleep(300);
   rmSync(profileDir, { recursive: true, force: true });
 }
+
+if (process.exitCode === 2) process.exit(2);
 
 if (update) {
   mkdirSync(dirname(expectedFile), { recursive: true });
@@ -329,9 +389,13 @@ if (update) {
   process.exit(0);
 }
 
+if (!existsSync(expectedFile)) {
+  console.error(`\nNo saved results at ${expectedFile}. Run with --update once to create them.`);
+  process.exit(2);
+}
 const expected = JSON.parse(readFileSync(expectedFile, "utf8"));
 let failures = 0;
-for (const name of Object.keys(results)) {
+for (const name of new Set([...Object.keys(expected), ...Object.keys(results)])) {
   const difference = firstDifference(expected[name], results[name]);
   if (difference) {
     failures++;

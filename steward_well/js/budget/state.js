@@ -1,6 +1,5 @@
-// Budget calculator, file 1 of 12: shared state, element lookup helper, download-ready check, toast message.
-// Plain scripts sharing one global scope; budget-calculator.html loads them in this order:
-// state.js, formulas.js, elements.js, income-and-deductions.js, ui-updates.js, events.js, sections.js, projection-charts.js, results-panel.js, startup-and-email.js, pdf-report.js, deductions-visibility.js
+// Budget calculator: the calculator's current values, money and percentage formatting, and a few small helpers.
+// One of the plain scripts that budget-calculator.html loads in a fixed order. They share one global scope.
 
 // Register Chart.js datalabels plugin
 Chart.register(ChartDataLabels);
@@ -39,8 +38,6 @@ const calculatorState = {
   currentBudget: null,
   deductionsExpanded: false,
 };
-
-// Core tax and deduction calculation functions.
 
 // Helper to target all elements with a specific ID (handling duplicate IDs)
 function getAllElements(id) {
@@ -112,3 +109,13 @@ function showToast(message) {
   setTimeout(hide, 3200);
 }
 
+function formatCurrency(amount) {
+  return new Intl.NumberFormat("en-CA", {
+    style: "currency",
+    currency: "CAD",
+  }).format(amount);
+}
+
+function formatPercentage(percentage) {
+  return isFinite(percentage) ? `${percentage.toFixed(1)}%` : "N/A";
+}

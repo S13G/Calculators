@@ -1,6 +1,5 @@
-// Budget calculator, file 5 of 12: reads the inputs, runs the maths, and redraws every part of the page.
-// Plain scripts sharing one global scope; budget-calculator.html loads them in this order:
-// state.js, formulas.js, elements.js, income-and-deductions.js, ui-updates.js, events.js, sections.js, projection-charts.js, results-panel.js, startup-and-email.js, pdf-report.js, deductions-visibility.js
+// Budget calculator: reads the inputs, runs the maths, and redraws every part of the page.
+// One of the plain scripts that budget-calculator.html loads in a fixed order. They share one global scope.
 
 function handlePrimaryInputChange() {
   if (

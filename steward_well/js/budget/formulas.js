@@ -1,6 +1,7 @@
-// Budget calculator, file 2 of 12: the maths: tax, CPP, EI, budget split, future value. No page access.
-// Plain scripts sharing one global scope; budget-calculator.html loads them in this order:
-// state.js, formulas.js, elements.js, income-and-deductions.js, ui-updates.js, events.js, sections.js, projection-charts.js, results-panel.js, startup-and-email.js, pdf-report.js, deductions-visibility.js
+// Budget calculator: the maths: tax, CPP, EI, budget split, future value. Touches nothing on the page.
+// One of the plain scripts that budget-calculator.html loads in a fixed order. They share one global scope.
+
+// Core tax and deduction calculation functions.
 
 /**
  * Calculates tax based on progressive (marginal) tax brackets.

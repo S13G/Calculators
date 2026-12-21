@@ -1,4 +1,6 @@
-/* Budget calculator page styles. Loaded before calculators.css, which overrides a few rules here. */
+/* Budget calculator page styles. Loaded before calculators.css, which overrides a few rules here.
+   Tailwind adds its generated styles after this file, so a Tailwind class on an element beats a rule here
+   that has the same weight. */
 @keyframes fadeIn {
   from {
     opacity: 0;

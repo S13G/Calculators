@@ -1,8 +1,16 @@
-/* Shared layout fixes for the two calculator pages (budget, net worth and investment). */
+/* Shared layout fixes for the two calculator pages (budget, net worth and investment).
+   This file must stay the last stylesheet link on both pages: several rules here win only because they come
+   after the page's own stylesheet. */
 
 /* A closed option list still takes 18px (its padding and border) plus an 8px top margin, which left a hole
    under every dropdown field. Pull the next element up by that 18px instead of removing the padding:
-   the budget page sizes an opening list from its measured height, so the padding has to stay. */
+   the budget page sizes an opening list from its measured height, so the padding has to stay.
+   Fragile on purpose, so know what it leans on:
+   - The scripts close a list by writing max-height: 0 into its style attribute. These selectors match that
+     exact text. If a list is ever closed another way (a class, say), the hole comes back.
+   - 18px is the list's 8px top and bottom padding (Tailwind p-2) plus its 1px borders. Change either and
+     this number must change with it.
+   - Each dropdown list is named by id. A new dropdown needs its id added here. */
 #customProvinceOptions[style*="max-height: 0"],
 #customAgeOptions[style*="max-height: 0"],
 #customYearsOptions[style*="max-height: 0"],
@@ -37,7 +45,9 @@
      getting half of these rules. */
   @supports selector(:has(*)) {
     /* Help bubbles are centred on their icon, so icons near a screen edge pushed them off-screen.
-       On phones, drop the icon as the anchor and span the bubble across the field instead. */
+       On phones, drop the icon as the anchor and span the bubble across the field instead.
+       [id$="ooltip"] matches ids ending in "tooltip" or "Tooltip" (yearsTooltip, tooltip, ...) and, because
+       of the ">", only the bubble itself, never the "...TooltipToggle" icon that wraps it. */
     .group:has(> [id$="ooltip"]),
     .info-tooltip {
       position: static;
@@ -55,7 +65,8 @@
       transform: none;
     }
 
-    /* The budget page's icon is a centring flex box, which would centre the bubble on top of the icon. */
+    /* The budget page's icon is a centring flex box, which would centre the bubble on top of the icon.
+       20px is the 16px icon plus a 4px gap. */
     .info-tooltip .tooltip-panel {
       align-self: flex-start;
       margin-top: 20px;
@@ -70,7 +81,8 @@
       pointer-events: none;
     }
 
-    /* The pointer arrow no longer lines up with the icon once the bubble spans the field. */
+    /* The pointer arrow no longer lines up with the icon once the bubble spans the field.
+       On the net worth page the arrow is the bubble's only div child. */
     .group > [id$="ooltip"] > div,
     .info-tooltip .tooltip-panel::before,
     .info-tooltip .tooltip-panel::after {

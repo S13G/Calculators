@@ -12,9 +12,37 @@
    "LNAME-4": ""
   },
   "charts": [],
+  "stylesheets": [
+   {
+    "file": "/css/normalize.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/webflow.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/stewardwellcapital.webflow.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/home.css",
+    "hasRules": true
+   }
+  ],
+  "visibleControls": [
+   "Full-name",
+   "Contact-email",
+   "EMAIL-4",
+   "FNAME-4",
+   "LNAME-4"
+  ],
+  "bodyOpacity": "1",
   "mailchimpPosts": [],
   "extra": {
+   "menuOpenedFirst": true,
    "menuOpen": false,
+   "scrolledToServices": true,
    "libraries": [
     "function",
     "function",
@@ -23,7 +51,8 @@
    "slides": 4
   },
   "pdf": null,
-  "pageErrors": []
+  "pageErrors": [],
+  "failedRequests": []
  },
  "budget: Ontario, 85000 income, typical expenses": {
   "text": [
@@ -222,10 +251,90 @@
     ]
    }
   ],
+  "stylesheets": [
+   {
+    "file": "/css/style.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/normalize.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/webflow.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/stewardwellcapital.webflow.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/budget-calculator.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/calculators.css",
+    "hasRules": true
+   }
+  ],
+  "visibleControls": [
+   "income-section-toggle",
+   "dropdownBtn",
+   "ageDropdownBtn",
+   "annualIncome",
+   "includeRetirement",
+   "excludeRetirement",
+   "retirementPercentage",
+   "toggle-all-expenses",
+   "rent-mortgage",
+   "electricity",
+   "water",
+   "gas-heating",
+   "home-insurance",
+   "housing-others",
+   "groceries",
+   "subscriptions",
+   "phone-bills",
+   "internet",
+   "clothing",
+   "living-others",
+   "car-payment",
+   "gas-fuel",
+   "car-insurance",
+   "public-transit",
+   "car-maintenance",
+   "transport-others",
+   "student-loans",
+   "credit-cards",
+   "personal-loans",
+   "life-insurance",
+   "line-of-credit",
+   "loan-others",
+   "school-tuition",
+   "childcare",
+   "school-supplies",
+   "kids-activities",
+   "education-savings",
+   "children-others",
+   "healthcare",
+   "entertainment",
+   "dining-out",
+   "pets",
+   "gifts-donations",
+   "misc-others",
+   "customSavingsToggle",
+   "savingsPercentage",
+   "customSavingsAmount",
+   "investmentsPercentage",
+   "customInvestmentsAmount",
+   "print-download-btn"
+  ],
+  "bodyOpacity": "1",
   "mailchimpPosts": [],
   "extra": null,
   "pdf": null,
-  "pageErrors": []
+  "pageErrors": [],
+  "failedRequests": []
  },
  "budget: British Columbia, 150000 income, workplace retirement plan at 5%": {
   "text": [
@@ -428,10 +537,90 @@
     ]
    }
   ],
+  "stylesheets": [
+   {
+    "file": "/css/style.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/normalize.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/webflow.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/stewardwellcapital.webflow.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/budget-calculator.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/calculators.css",
+    "hasRules": true
+   }
+  ],
+  "visibleControls": [
+   "income-section-toggle",
+   "dropdownBtn",
+   "ageDropdownBtn",
+   "annualIncome",
+   "includeRetirement",
+   "excludeRetirement",
+   "retirementPercentage",
+   "toggle-all-expenses",
+   "rent-mortgage",
+   "electricity",
+   "water",
+   "gas-heating",
+   "home-insurance",
+   "housing-others",
+   "groceries",
+   "subscriptions",
+   "phone-bills",
+   "internet",
+   "clothing",
+   "living-others",
+   "car-payment",
+   "gas-fuel",
+   "car-insurance",
+   "public-transit",
+   "car-maintenance",
+   "transport-others",
+   "student-loans",
+   "credit-cards",
+   "personal-loans",
+   "life-insurance",
+   "line-of-credit",
+   "loan-others",
+   "school-tuition",
+   "childcare",
+   "school-supplies",
+   "kids-activities",
+   "education-savings",
+   "children-others",
+   "healthcare",
+   "entertainment",
+   "dining-out",
+   "pets",
+   "gifts-donations",
+   "misc-others",
+   "customSavingsToggle",
+   "savingsPercentage",
+   "customSavingsAmount",
+   "investmentsPercentage",
+   "customInvestmentsAmount",
+   "print-download-btn"
+  ],
+  "bodyOpacity": "1",
   "mailchimpPosts": [],
   "extra": null,
   "pdf": null,
-  "pageErrors": []
+  "pageErrors": [],
+  "failedRequests": []
  },
  "budget: custom savings 10% and investments 15%, combined projection": {
   "text": [
@@ -618,10 +807,92 @@
     ]
    }
   ],
+  "stylesheets": [
+   {
+    "file": "/css/style.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/normalize.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/webflow.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/stewardwellcapital.webflow.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/budget-calculator.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/calculators.css",
+    "hasRules": true
+   }
+  ],
+  "visibleControls": [
+   "income-section-toggle",
+   "dropdownBtn",
+   "ageDropdownBtn",
+   "annualIncome",
+   "includeRetirement",
+   "excludeRetirement",
+   "retirementPercentage",
+   "toggle-all-expenses",
+   "rent-mortgage",
+   "electricity",
+   "water",
+   "gas-heating",
+   "home-insurance",
+   "housing-others",
+   "groceries",
+   "subscriptions",
+   "phone-bills",
+   "internet",
+   "clothing",
+   "living-others",
+   "car-payment",
+   "gas-fuel",
+   "car-insurance",
+   "public-transit",
+   "car-maintenance",
+   "transport-others",
+   "student-loans",
+   "credit-cards",
+   "personal-loans",
+   "life-insurance",
+   "line-of-credit",
+   "loan-others",
+   "school-tuition",
+   "childcare",
+   "school-supplies",
+   "kids-activities",
+   "education-savings",
+   "children-others",
+   "healthcare",
+   "entertainment",
+   "dining-out",
+   "pets",
+   "gifts-donations",
+   "misc-others",
+   "customSavingsToggle",
+   "savingsPercentage",
+   "customSavingsAmount",
+   "investmentsPercentage",
+   "customInvestmentsAmount",
+   "showCombinedToggle",
+   "customBothPieChart",
+   "print-download-btn"
+  ],
+  "bodyOpacity": "1",
   "mailchimpPosts": [],
   "extra": null,
   "pdf": null,
-  "pageErrors": []
+  "pageErrors": [],
+  "failedRequests": []
  },
  "budget: expand all, collapse all": {
   "text": [
@@ -820,10 +1091,103 @@
     ]
    }
   ],
+  "stylesheets": [
+   {
+    "file": "/css/style.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/normalize.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/webflow.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/stewardwellcapital.webflow.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/budget-calculator.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/calculators.css",
+    "hasRules": true
+   }
+  ],
+  "visibleControls": [
+   "income-section-toggle",
+   "dropdownBtn",
+   "ageDropdownBtn",
+   "annualIncome",
+   "includeRetirement",
+   "excludeRetirement",
+   "retirementPercentage",
+   "toggle-all-expenses",
+   "rent-mortgage",
+   "electricity",
+   "water",
+   "gas-heating",
+   "home-insurance",
+   "housing-others",
+   "groceries",
+   "subscriptions",
+   "phone-bills",
+   "internet",
+   "clothing",
+   "living-others",
+   "car-payment",
+   "gas-fuel",
+   "car-insurance",
+   "public-transit",
+   "car-maintenance",
+   "transport-others",
+   "student-loans",
+   "credit-cards",
+   "personal-loans",
+   "life-insurance",
+   "line-of-credit",
+   "loan-others",
+   "school-tuition",
+   "childcare",
+   "school-supplies",
+   "kids-activities",
+   "education-savings",
+   "children-others",
+   "healthcare",
+   "entertainment",
+   "dining-out",
+   "pets",
+   "gifts-donations",
+   "misc-others",
+   "customSavingsToggle",
+   "savingsPercentage",
+   "customSavingsAmount",
+   "investmentsPercentage",
+   "customInvestmentsAmount",
+   "print-download-btn"
+  ],
+  "bodyOpacity": "1",
   "mailchimpPosts": [],
-  "extra": null,
+  "extra": [
+   [
+    "Expand all",
+    0
+   ],
+   [
+    "Collapse all",
+    6
+   ],
+   [
+    "Expand all",
+    0
+   ]
+  ],
   "pdf": null,
-  "pageErrors": []
+  "pageErrors": [],
+  "failedRequests": []
  },
  "budget: email capture then PDF download": {
   "text": [
@@ -1022,6 +1386,85 @@
     ]
    }
   ],
+  "stylesheets": [
+   {
+    "file": "/css/style.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/normalize.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/webflow.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/stewardwellcapital.webflow.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/budget-calculator.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/calculators.css",
+    "hasRules": true
+   }
+  ],
+  "visibleControls": [
+   "income-section-toggle",
+   "dropdownBtn",
+   "ageDropdownBtn",
+   "annualIncome",
+   "includeRetirement",
+   "excludeRetirement",
+   "retirementPercentage",
+   "toggle-all-expenses",
+   "rent-mortgage",
+   "electricity",
+   "water",
+   "gas-heating",
+   "home-insurance",
+   "housing-others",
+   "groceries",
+   "subscriptions",
+   "phone-bills",
+   "internet",
+   "clothing",
+   "living-others",
+   "car-payment",
+   "gas-fuel",
+   "car-insurance",
+   "public-transit",
+   "car-maintenance",
+   "transport-others",
+   "student-loans",
+   "credit-cards",
+   "personal-loans",
+   "life-insurance",
+   "line-of-credit",
+   "loan-others",
+   "school-tuition",
+   "childcare",
+   "school-supplies",
+   "kids-activities",
+   "education-savings",
+   "children-others",
+   "healthcare",
+   "entertainment",
+   "dining-out",
+   "pets",
+   "gifts-donations",
+   "misc-others",
+   "customSavingsToggle",
+   "savingsPercentage",
+   "customSavingsAmount",
+   "investmentsPercentage",
+   "customInvestmentsAmount",
+   "print-download-btn"
+  ],
+  "bodyOpacity": "1",
   "mailchimpPosts": [
    {
     "EMAIL": "visitor@example.com",
@@ -1035,11 +1478,66 @@
   ],
   "extra": null,
   "pdf": {
+   "text": [
+    "Steward Well Capital  Budget Report",
+    "Income",
+    "Annual take home pay",
+    "$60,009.87",
+    "Total annual deductions",
+    "$24,990.13",
+    "Monthly take home pay",
+    "$5,000.82",
+    "Expenses",
+    "Housing and Utilities",
+    "$1,620.00",
+    "Everyday Spending",
+    "$680.00",
+    "Transportation",
+    "$510.00",
+    "Loans and Insurance",
+    "$200.00",
+    "Children and Education",
+    "$400.00",
+    "Miscellaneous Expenses",
+    "$200.00",
+    "Total monthly expenses",
+    "$3,610.00",
+    "Savings & Investments \\(5-year stats\\)",
+    "Savings",
+    "Monthly contribution",
+    "$208.62",
+    "Total contributions",
+    "$12,517.40",
+    "Interest earned",
+    "$969.41",
+    "Ending balance",
+    "$13,486.82",
+    "Investments",
+    "Monthly contribution",
+    "$278.16",
+    "Total contributions",
+    "$16,689.87",
+    "Interest earned",
+    "$4,850.37",
+    "Ending balance",
+    "$21,540.25",
+    "Savings + Investments \\(Combined\\)",
+    "Monthly contribution",
+    "$486.79",
+    "Total contributions",
+    "$29,207.27",
+    "Interest earned",
+    "$5,195.96",
+    "Ending balance",
+    "$34,403.23",
+    "Steward Well Capital    Page 1 of 1"
+   ],
    "file": "Steward Well Capital - Budget Report - <date>.pdf",
    "isPdf": true,
    "pages": 1
   },
-  "pageErrors": []
+  "pageErrors": [],
+  "failedRequests": []
  },
  "net worth: assets, liabilities and a 5 year investment": {
   "text": [
@@ -1101,10 +1599,62 @@
     ]
    }
   ],
+  "stylesheets": [
+   {
+    "file": "/css/style.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/normalize.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/webflow.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/stewardwellcapital.webflow.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/networth-and-investment.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/calculators.css",
+    "hasRules": true
+   }
+  ],
+  "visibleControls": [
+   "toggle-all-expenses",
+   "registered-retirement",
+   "home-value",
+   "tfsa-accounts",
+   "other-properties",
+   "non-registered-investments",
+   "other-valuables",
+   "home-mortgage",
+   "other-mortgages",
+   "credit-cards",
+   "lines-of-credit",
+   "loans",
+   "other-liabilities",
+   "investment-starting-amount",
+   "yearsDropdownBtn",
+   "investment-return-rate",
+   "compoundDropdownBtn",
+   "investment-contribution",
+   "calculateDropdownBtn",
+   "tab-networth",
+   "tab-investment",
+   "print-download-btn"
+  ],
+  "bodyOpacity": "1",
   "mailchimpPosts": [],
   "extra": null,
   "pdf": null,
-  "pageErrors": []
+  "pageErrors": [],
+  "failedRequests": []
  },
  "net worth: 10 years, monthly compounding, investment tab": {
   "text": [
@@ -1166,10 +1716,64 @@
     ]
    }
   ],
+  "stylesheets": [
+   {
+    "file": "/css/style.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/normalize.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/webflow.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/stewardwellcapital.webflow.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/networth-and-investment.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/calculators.css",
+    "hasRules": true
+   }
+  ],
+  "visibleControls": [
+   "toggle-all-expenses",
+   "registered-retirement",
+   "home-value",
+   "tfsa-accounts",
+   "other-properties",
+   "non-registered-investments",
+   "other-valuables",
+   "home-mortgage",
+   "other-mortgages",
+   "credit-cards",
+   "lines-of-credit",
+   "loans",
+   "other-liabilities",
+   "investment-starting-amount",
+   "yearsDropdownBtn",
+   "investment-return-rate",
+   "compoundDropdownBtn",
+   "investment-contribution",
+   "calculateDropdownBtn",
+   "tab-networth",
+   "tab-investment",
+   "chart-projection-toggle",
+   "investmentChart",
+   "print-download-btn"
+  ],
+  "bodyOpacity": "1",
   "mailchimpPosts": [],
   "extra": null,
   "pdf": null,
-  "pageErrors": []
+  "pageErrors": [],
+  "failedRequests": []
  },
  "net worth: email capture then PDF download": {
   "text": [
@@ -1231,6 +1835,57 @@
     ]
    }
   ],
+  "stylesheets": [
+   {
+    "file": "/css/style.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/normalize.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/webflow.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/stewardwellcapital.webflow.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/networth-and-investment.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/calculators.css",
+    "hasRules": true
+   }
+  ],
+  "visibleControls": [
+   "toggle-all-expenses",
+   "registered-retirement",
+   "home-value",
+   "tfsa-accounts",
+   "other-properties",
+   "non-registered-investments",
+   "other-valuables",
+   "home-mortgage",
+   "other-mortgages",
+   "credit-cards",
+   "lines-of-credit",
+   "loans",
+   "other-liabilities",
+   "investment-starting-amount",
+   "yearsDropdownBtn",
+   "investment-return-rate",
+   "compoundDropdownBtn",
+   "investment-contribution",
+   "calculateDropdownBtn",
+   "tab-networth",
+   "tab-investment",
+   "print-download-btn"
+  ],
+  "bodyOpacity": "1",
   "mailchimpPosts": [
    {
     "EMAIL": "visitor@example.com",
@@ -1244,10 +1899,70 @@
   ],
   "extra": null,
   "pdf": {
+   "text": [
+    "Steward Well Capital  Net Worth & Investment Report",
+    "Assets",
+    "Registered Retirement Savings",
+    "$40,000.00",
+    "Tax-Free Savings Accounts \\(TFSA\\)",
+    "$0.00",
+    "Non-Registered Savings & Investments",
+    "$0.00",
+    "Home Value",
+    "$0.00",
+    "Other Real Estate",
+    "$0.00",
+    "Other Valuables and Assets",
+    "$0.00",
+    "Total Assets",
+    "$40,000.00",
+    "Liabilities",
+    "Home Mortgage",
+    "$250,000.00",
+    "Other Mortgages",
+    "$0.00",
+    "Credit Cards",
+    "$0.00",
+    "Lines of Credit",
+    "$0.00",
+    "Loans",
+    "$0.00",
+    "Other Liabilities",
+    "$0.00",
+    "Total Liabilities",
+    "$250,000.00",
+    "Net Worth: $-210,000.00",
+    "5-Year Investment Projection",
+    "Starting Investment Amount",
+    "$10,000.00",
+    "Expected Annual Rate of Return",
+    "10%",
+    "Regular Investment Contribution",
+    "$500.00",
+    "Investment Period",
+    "5 Years",
+    "Compounding Frequency",
+    "Annually",
+    "Contribution Schedule",
+    "Beginning of each month",
+    "Starting Amount",
+    "$10,000.00",
+    "Interest Earned",
+    "$14,690.97",
+    "Total Contributions",
+    "$30,000.00",
+    "Ending Balance",
+    "$54,690.97",
+    "Investment Breakdown",
+    "Yearly Growth Projection",
+    "This report is for informational purposes only and does not constitute financial advice.",
+    "© 2026 Steward Well Capital"
+   ],
    "file": "StewardWell-Report-<date>.pdf",
    "isPdf": true,
    "pages": 2
   },
-  "pageErrors": []
+  "pageErrors": [],
+  "failedRequests": []
  }
 }

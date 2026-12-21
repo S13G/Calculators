@@ -1,25 +1,5 @@
-// Budget calculator, file 9 of 12: app start-up steps, progress bars, expense summary, result tabs.
-// Plain scripts sharing one global scope; budget-calculator.html loads them in this order:
-// state.js, formulas.js, elements.js, income-and-deductions.js, ui-updates.js, events.js, sections.js, projection-charts.js, results-panel.js, startup-and-email.js, pdf-report.js, deductions-visibility.js
-
-function hideMobileResultsInitially() {
-  const ids = ["taxes-content", "expenses-content", "save-invest-content"];
-  ids.forEach((id) => {
-    const els = getAllElements(id);
-    els.forEach((el) => {
-      // If it is NOT inside the desktop sidebar, it is mobile. Hide it.
-      if (!el.closest("#deductions-disposable-section")) {
-        el.classList.add("hidden");
-      }
-    });
-  });
-}
-
-function initializeApp() {
-  hideMobileResultsInitially();
-  initializeProvinceDropdown();
-  setupEventListeners();
-}
+// Budget calculator: custom amount fields, progress bars, expense summary, result tabs.
+// One of the plain scripts that budget-calculator.html loads in a fixed order. They share one global scope.
 
 /**
  * Handles changes from custom amount inputs. Updates percentages and triggers budget recalculation.

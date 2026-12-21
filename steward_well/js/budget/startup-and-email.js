@@ -1,6 +1,24 @@
-// Budget calculator, file 10 of 12: runs when the page is ready: starts the app, print button, email capture, Mailchimp.
-// Plain scripts sharing one global scope; budget-calculator.html loads them in this order:
-// state.js, formulas.js, elements.js, income-and-deductions.js, ui-updates.js, events.js, sections.js, projection-charts.js, results-panel.js, startup-and-email.js, pdf-report.js, deductions-visibility.js
+// Budget calculator: starts the calculator when the page is ready, print button, email capture, Mailchimp.
+// One of the plain scripts that budget-calculator.html loads in a fixed order. They share one global scope.
+
+function hideMobileResultsInitially() {
+  const ids = ["taxes-content", "expenses-content", "save-invest-content"];
+  ids.forEach((id) => {
+    const els = getAllElements(id);
+    els.forEach((el) => {
+      // If it is NOT inside the desktop sidebar, it is mobile. Hide it.
+      if (!el.closest("#deductions-disposable-section")) {
+        el.classList.add("hidden");
+      }
+    });
+  });
+}
+
+function initializeApp() {
+  hideMobileResultsInitially();
+  initializeProvinceDropdown();
+  setupEventListeners();
+}
 
 // Start the application once the DOM is fully loaded.
 document.addEventListener("DOMContentLoaded", () => {

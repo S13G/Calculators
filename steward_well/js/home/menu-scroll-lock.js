@@ -1,4 +1,5 @@
 // Home page: stop the page scrolling behind the open phone menu.
+// The calculator pages use js/shared/menu-scroll-lock.js, which toggles without checking the menu state.
 // Lock body scroll only when mobile nav is open
 $(".nav_button").on("click", function () {
   const $btn = $(this);

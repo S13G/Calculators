@@ -1,4 +1,5 @@
 // Home page: tapping a menu link closes the phone menu and scrolls smoothly to the section.
+// The budget page has a simpler version, js/budget/menu-links.js. They are not the same.
 // Close mobile nav on link click and smooth-scroll to section
 $(".nav_menu_link:not(#calculatorToggle), .nav_cta").on(
   "click",

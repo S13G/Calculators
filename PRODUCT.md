@@ -23,7 +23,8 @@ Calm, encouraging, plain-spoken. A coach, not a bank. No jargon without a toolti
 ## Principles
 - The numbers must be right; formulas change only on the owner's instruction.
 - Everything works on a phone first.
-- Calculations run in the visitor's browser. The only data that leaves it is the email address, sent to Mailchimp.
+- Calculations run in the visitor's browser and the amounts typed are never sent anywhere. Mailchimp receives the email
+  typed before a PDF download (plus a Healthy/Cautious/Critical label on the budget page) and the home page newsletter form.
 
 ## Deployment
 The `steward_well/` folder is zipped and extracted on cPanel (Apache). Only that folder ships.

@@ -1,6 +1,5 @@
-// Budget calculator, file 11 of 12: builds the PDF report.
-// Plain scripts sharing one global scope; budget-calculator.html loads them in this order:
-// state.js, formulas.js, elements.js, income-and-deductions.js, ui-updates.js, events.js, sections.js, projection-charts.js, results-panel.js, startup-and-email.js, pdf-report.js, deductions-visibility.js
+// Budget calculator: builds the PDF report.
+// One of the plain scripts that budget-calculator.html loads in a fixed order. They share one global scope.
 
 async function getStewardWellLogoPngDataUrl() {
   const existing = window.__swLogoPngDataUrl;
