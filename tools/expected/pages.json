@@ -1,8 +1,65 @@
 {
+ "home: newsletter form sends email and names to the right Mailchimp list": {
+  "text": [
+   "+234 (0)81 5312 3489"
+  ],
+  "fields": {
+   "Full-name": "",
+   "Contact-email": "",
+   "EMAIL-4": "visitor@example.com",
+   "FNAME-4": "Test",
+   "LNAME-4": "Visitor"
+  },
+  "charts": [],
+  "stylesheets": [
+   {
+    "file": "/css/normalize.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/webflow.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/stewardwellcapital.webflow.css",
+    "hasRules": true
+   },
+   {
+    "file": "/css/home.css",
+    "hasRules": true
+   }
+  ],
+  "visibleControls": [
+   "Full-name",
+   "Contact-email",
+   "EMAIL-4",
+   "FNAME-4",
+   "LNAME-4"
+  ],
+  "bodyOpacity": "1",
+  "mailchimpPosts": [],
+  "extra": null,
+  "pdf": null,
+  "pageErrors": [],
+  "failedRequests": [],
+  "mailchimpRequests": [
+   {
+    "address": "https://stewardwellcapital.us14.list-manage.com/subscribe/post-json",
+    "sent": {
+     "u": "060d01fcccabd39539e51f425",
+     "id": "f1650c082d",
+     "f_id": "002d5ce1f0",
+     "EMAIL": "visitor@example.com",
+     "FNAME": "Test",
+     "LNAME": "Visitor",
+     "b_060d01fcccabd39539e51f425_f1650c082d": ""
+    }
+   }
+  ]
+ },
  "home: loads, mobile menu opens and a menu link closes it": {
   "text": [
-   "+234 (0)81 5312 3489",
-   "© Copyright 2025. All Rights Reserved."
+   "+234 (0)81 5312 3489"
   ],
   "fields": {
    "Full-name": "",
@@ -52,7 +109,8 @@
   },
   "pdf": null,
   "pageErrors": [],
-  "failedRequests": []
+  "failedRequests": [],
+  "mailchimpRequests": []
  },
  "budget: Ontario, 85000 income, typical expenses": {
   "text": [
@@ -334,7 +392,8 @@
   "extra": null,
   "pdf": null,
   "pageErrors": [],
-  "failedRequests": []
+  "failedRequests": [],
+  "mailchimpRequests": []
  },
  "budget: British Columbia, 150000 income, workplace retirement plan at 5%": {
   "text": [
@@ -620,7 +679,8 @@
   "extra": null,
   "pdf": null,
   "pageErrors": [],
-  "failedRequests": []
+  "failedRequests": [],
+  "mailchimpRequests": []
  },
  "budget: custom savings 10% and investments 15%, combined projection": {
   "text": [
@@ -892,7 +952,8 @@
   "extra": null,
   "pdf": null,
   "pageErrors": [],
-  "failedRequests": []
+  "failedRequests": [],
+  "mailchimpRequests": []
  },
  "budget: expand all, collapse all": {
   "text": [
@@ -1187,7 +1248,8 @@
   ],
   "pdf": null,
   "pageErrors": [],
-  "failedRequests": []
+  "failedRequests": [],
+  "mailchimpRequests": []
  },
  "budget: email capture then PDF download": {
   "text": [
@@ -1537,7 +1599,8 @@
    "pages": 1
   },
   "pageErrors": [],
-  "failedRequests": []
+  "failedRequests": [],
+  "mailchimpRequests": []
  },
  "net worth: assets, liabilities and a 5 year investment": {
   "text": [
@@ -1654,7 +1717,8 @@
   "extra": null,
   "pdf": null,
   "pageErrors": [],
-  "failedRequests": []
+  "failedRequests": [],
+  "mailchimpRequests": []
  },
  "net worth: 10 years, monthly compounding, investment tab": {
   "text": [
@@ -1773,7 +1837,8 @@
   "extra": null,
   "pdf": null,
   "pageErrors": [],
-  "failedRequests": []
+  "failedRequests": [],
+  "mailchimpRequests": []
  },
  "net worth: email capture then PDF download": {
   "text": [
@@ -1963,6 +2028,7 @@
    "pages": 2
   },
   "pageErrors": [],
-  "failedRequests": []
+  "failedRequests": [],
+  "mailchimpRequests": []
  }
 }

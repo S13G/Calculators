@@ -14,7 +14,8 @@
 //
 // Needs Node 22+, an internet connection (the pages load libraries from CDNs) and Chrome, Brave, Edge or
 // Chromium. Set BROWSER_PATH if the browser is not found.
-// The Mailchimp request is faked, so nothing is ever sent to the real mailing list.
+// Nothing is ever sent to the real mailing list: the calculators' Mailchimp request is faked inside the page,
+// and every request to Mailchimp is also blocked at the network level and only recorded.
 
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
@@ -92,6 +93,7 @@ const SNAPSHOT = `
     const skip = new Set(["SCRIPT", "STYLE", "OPTION", "NOSCRIPT"]);
     const text = [...document.querySelectorAll("body *")]
       .filter((el) => el.children.length === 0 && !skip.has(el.tagName) && /\\d/.test(el.textContent))
+      .filter((el) => !el.hasAttribute("data-current-year")) // changes every January
       .map((el) => el.textContent.trim().replace(/\\s+/g, " "))
       .filter(Boolean);
     const fields = Object.fromEntries(
@@ -132,6 +134,12 @@ const fillBudget = (province, income) => `
 `;
 
 const SCENARIOS = [
+  {
+    name: "home: newsletter form sends email and names to the right Mailchimp list",
+    page: "index.html",
+    steps: `await wait(1000); type("EMAIL-4", "visitor@example.com"); type("FNAME-4", "Test"); type("LNAME-4", "Visitor");
+      byId("EMAIL-4").form.querySelector("input[type=submit]").click(); await wait(2500);`,
+  },
   {
     name: "home: loads, mobile menu opens and a menu link closes it",
     page: "index.html",
@@ -255,7 +263,9 @@ async function openTab(port) {
   const waiting = new Map();
   const errors = [];
   const failedRequests = [];
+  const mailchimpRequests = [];
   const requestUrls = new Map();
+  const isMailchimp = (url) => url.includes("list-manage.com");
   // Local files are named by path alone so the random test port does not show up in the saved results.
   const nameOf = (url) => (url.startsWith("http://127.0.0.1") ? new URL(url).pathname : url.split("?")[0]);
   socket.onmessage = ({ data }) => {
@@ -269,12 +279,21 @@ async function openTab(port) {
     if (method === "Runtime.consoleAPICalled" && params.type === "error") {
       errors.push(`console.error: ${params.args.map((arg) => arg.value ?? arg.description ?? "").join(" ").slice(0, 200)}`);
     }
-    if (method === "Network.requestWillBeSent") requestUrls.set(params.requestId, params.request.url);
+    if (method === "Network.requestWillBeSent") {
+      requestUrls.set(params.requestId, params.request.url);
+      if (isMailchimp(params.request.url)) {
+        // "c" and "_" are jQuery's random callback name and cache-buster.
+        const url = new URL(params.request.url);
+        const sent = [...url.searchParams].filter(([name]) => name !== "c" && name !== "_");
+        mailchimpRequests.push({ address: url.origin + url.pathname, sent: Object.fromEntries(sent) });
+      }
+    }
     if (method === "Network.responseReceived" && params.response.status >= 400) {
       failedRequests.push(`${params.response.status} ${nameOf(params.response.url)}`);
     }
     if (method === "Network.loadingFailed" && !params.canceled) {
-      failedRequests.push(`failed ${nameOf(requestUrls.get(params.requestId) || "unknown")}`);
+      const url = requestUrls.get(params.requestId) || "unknown";
+      if (!isMailchimp(url)) failedRequests.push(`failed ${nameOf(url)}`); // Mailchimp is blocked on purpose
     }
   };
   const send = (method, params = {}) =>
@@ -288,7 +307,7 @@ async function openTab(port) {
     if (failure) throw new Error(failure.exception?.description || failure.text);
     return reply.result.result.value;
   };
-  return { send, run, errors, failedRequests, close: () => socket.close() };
+  return { send, run, errors, failedRequests, mailchimpRequests, close: () => socket.close() };
 }
 
 async function waitFor(check, what, timeoutMs = 40000) {
@@ -322,6 +341,7 @@ async function runScenario(scenario, port, origin) {
   try {
     await tab.send("Runtime.enable");
     await tab.send("Network.enable");
+    await tab.send("Network.setBlockedURLs", { urls: ["*list-manage.com*"] });
     await tab.send("Page.enable");
     await tab.send("Emulation.setDeviceMetricsOverride", scenario.phone
       ? { width: 390, height: 844, deviceScaleFactor: 1, mobile: true }
@@ -340,7 +360,10 @@ async function runScenario(scenario, port, origin) {
     }
     const snapshot = await tab.run(SNAPSHOT);
     const extra = scenario.extra ? await tab.run(scenario.extra) : null;
-    return { ...snapshot, extra, pdf, pageErrors: tab.errors, failedRequests: tab.failedRequests };
+    return {
+      ...snapshot, extra, pdf,
+      pageErrors: tab.errors, failedRequests: tab.failedRequests, mailchimpRequests: tab.mailchimpRequests,
+    };
   } finally {
     tab.close();
     rmSync(downloads, { recursive: true, force: true });
