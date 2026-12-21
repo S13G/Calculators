@@ -35,13 +35,13 @@ steward_well/                     the website. Only this folder is deployed.
       number-input-guard.js       blocks letters and negative amounts in number fields
       menu-scroll-lock.js         phone menu: stop the page scrolling behind it
       calculators-menu.js         the Calculators menu in the top bar
-    home/                         home page only (slider, menu, smooth scroll, contact form)
+    home/                         home page only (slider, menu, smooth scroll, contact form, footer year)
     budget/                       the budget calculator: 12 files loaded in order (see below), plus menu-links.js
     networth/
+      formulas.js                 the compound growth maths. Touches nothing on the page
       networth-calculator.js      assets, liabilities, dropdowns, tabs
-      investment-calculator.js    compound growth maths and chart
-      pdf-report.js               email capture and PDF report. It has its own copy of the compound growth
-                                  maths for the yearly table, so a formula change must be made in both files.
+      investment-calculator.js    reads the inputs, runs the maths, draws the charts
+      pdf-report.js               email capture and PDF report
     end-amount-calculator.js             not loaded by any page yet. Kept for planned calculators.
     additional-contribution-calculator.js   same
     webflow.js                    Webflow's own script. Do not edit.
@@ -75,9 +75,9 @@ but the order must stay the same.
 
 ## Rules for changing this code (people and AI)
 
-1. **Do not change a formula or a tax rate by accident.** The maths lives in `js/budget/formulas.js`,
-   `data/province.js`, `js/networth/investment-calculator.js` and (a second copy of the growth maths)
-   `js/networth/pdf-report.js`. Change them only when the numbers are meant to change, and say so.
+1. **Do not change a formula or a tax rate by accident.** The maths lives in three files only:
+   `js/budget/formulas.js`, `js/networth/formulas.js` and `data/province.js`. Change them only when the
+   numbers are meant to change, and say so.
 2. **Run both checks after every change** (see below). If a check fails and you did not mean to change that
    behaviour, the change is wrong.
 3. **No build tools.** The site must keep working when the folder is simply copied to a web host.
@@ -95,7 +95,8 @@ Both need Node 22 or newer. The page check also needs an internet connection (th
 CDNs) and Chrome, Brave, Edge or Chromium.
 
 ```
-node tools/test-formulas.mjs     423 fixed cases through the budget maths. Fails if any number changes.
+node tools/test-formulas.mjs     1,287 fixed cases through the budget and investment maths. Fails if any
+                                 number changes.
 node tools/verify-pages.mjs      Opens the pages in a hidden browser, types fixed inputs, downloads the PDFs,
                                  and compares the results with the saved ones. Takes about 2 minutes.
 ```
@@ -105,10 +106,8 @@ inside each PDF, which controls are visible, which stylesheets loaded, and any f
 What it does not compare: how the page looks (colours, spacing, layout) and wording without numbers. After a
 change to styles or layout, look at the page yourself on a phone and a desktop.
 
-The net worth and investment maths has no case-by-case test like the budget maths. It is covered only by the
-page check's three net worth scenarios.
-
-The page check fakes the Mailchimp request, so it never adds anyone to the mailing list.
+The page check never adds anyone to the mailing list: the calculators' Mailchimp request is faked, and every
+request to Mailchimp is also blocked and only recorded.
 
 When a change is meant to alter results (new tax year, new wording, a new field), check the new output by hand,
 then save it as the new expected result:
@@ -158,7 +157,14 @@ history.
   visitor's browser on every page load. Hosting the file in this repo would remove the outside dependency, but
   test it carefully first: the results tab bar on the budget page (`#deductions-nav`) carries both `py-1` and
   `py-2`, and which one wins depends on Tailwind's load timing.
-- The home page newsletter form's Mailchimp address looks malformed and may not be subscribing anyone.
+- The home page newsletter form was repaired in December 2026 (its Mailchimp address was two addresses glued
+  together, and the names were sent under labels Mailchimp ignores). The page check proves the request is now
+  well formed, but only a real sign-up proves Mailchimp accepts it. Test it once with your own email after
+  deploying.
+- The PDF reports are drawn with jsPDF 2.5.1. Newer versions exist. Upgrading means changing the version and
+  the `integrity` value, then comparing the PDFs before and after.
+- `saveElementAsPdf` in `js/budget/pdf-report.js` and `handlePrint` in `js/budget/startup-and-email.js` are
+  never called. `saveElementAsPdf` needs the html2canvas library, which the pages no longer load.
 - The top-bar scripts for the home page and the calculator pages have the same names but behave differently
   (`js/home/menu-links.js` and `js/home/menu-scroll-lock.js` against `js/budget/menu-links.js` and
   `js/shared/menu-scroll-lock.js`). Merging them would change behaviour.
