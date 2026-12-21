@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// Formula freeze test for the budget calculator.
+// Formula freeze test for both calculators.
 //
 // Runs the maths in steward_well/js/budget/formulas.js (with the tax tables in steward_well/data/province.js)
-// over a fixed grid of inputs and compares every result with tools/expected/formulas.json.
+// and in steward_well/js/networth/formulas.js over a fixed grid of inputs, and compares every result with
+// tools/expected/formulas.json.
 // A difference means a formula or a tax rate changed. If that was intended (for example new tax-year rates),
 // check the new numbers by hand, then save them with --update.
 //
@@ -24,13 +25,15 @@ const update = process.argv.includes("--update");
 // The site files are plain browser scripts, so load them the way a page does: into one shared global scope.
 const context = vm.createContext({});
 context.window = context; // province.js also publishes the tax tables on window
-for (const file of ["data/province.js", "js/budget/formulas.js"]) {
+for (const file of ["data/province.js", "js/budget/formulas.js", "js/networth/formulas.js"]) {
   vm.runInContext(readFileSync(join(siteDir, file), "utf8"), context, { filename: file });
 }
-const { calculateTaxes, calculateBudget, calculateFutureValue, provinces } = vm.runInContext(
-  "({ calculateTaxes, calculateBudget, calculateFutureValue, provinces: Object.keys(TAX_CONFIG.canada.provinces) })",
-  context,
-);
+const { calculateTaxes, calculateBudget, calculateFutureValue, calculateEndAmountWithCompound, provinces } =
+  vm.runInContext(
+    `({ calculateTaxes, calculateBudget, calculateFutureValue, calculateEndAmountWithCompound,
+        provinces: Object.keys(TAX_CONFIG.canada.provinces) })`,
+    context,
+  );
 
 const INCOMES = [0, 15000, 45000, 85000, 150000, 300000];
 const RETIREMENT_PERCENTAGES = [0, 5, 10];
@@ -66,6 +69,22 @@ for (const monthly of [0, 250, 1000]) {
       for (const frequency of [1, 4, 12]) {
         results[`future value | ${monthly}/month | ${years} years | ${rate}% | compounding ${frequency}x`] =
           calculateFutureValue(monthly, years, rate, frequency);
+      }
+    }
+  }
+}
+
+// Investment growth: every compounding option and every contribution schedule the page offers.
+for (const starting of [0, 10000, 250000]) {
+  for (const contribution of [0, 300]) {
+    for (const rate of [-0.05, 0, 0.07]) {
+      for (const years of [1, 10, 30]) {
+        for (const compoundsPerYear of [12, 4, 2, 1]) {
+          for (const timing of ["beginning", "end", "year-beginning", "year-end"]) {
+            results[`investment | start ${starting} | add ${contribution} | rate ${rate} | ${years} years | compounding ${compoundsPerYear}x | ${timing}`] =
+              calculateEndAmountWithCompound(starting, contribution, rate, years, compoundsPerYear, timing);
+          }
+        }
       }
     }
   }

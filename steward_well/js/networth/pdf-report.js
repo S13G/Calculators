@@ -439,47 +439,11 @@ async function generateNetworthReport() {
     const displayYears = Math.min(yearsNum, 30);
     const maxBars = Math.min(displayYears, 10);
 
-    function calcCompound(pv, contrib, rate, yrs, cpd, timingVal) {
-      const rComp = rate / cpd;
-      const nComp = cpd * yrs;
-      const fvPV = pv * Math.pow(1 + rComp, nComp);
-      let fvAnnuity = 0;
-      let totalContrib = 0;
-      if (contrib > 0) {
-        const isMonthly = timingVal === "beginning" || timingVal === "end";
-        let rC, nC, pmt;
-        if (isMonthly) {
-          rC = Math.pow(1 + rComp, cpd / 12) - 1;
-          nC = 12 * yrs;
-          pmt = contrib;
-        } else {
-          rC = Math.pow(1 + rComp, cpd) - 1;
-          nC = yrs;
-          pmt = contrib;
-        }
-        totalContrib = pmt * nC;
-        if (rC > 0) {
-          fvAnnuity = pmt * ((Math.pow(1 + rC, nC) - 1) / rC);
-          if (timingVal === "beginning" || timingVal === "year-beginning")
-            fvAnnuity *= 1 + rC;
-        } else {
-          fvAnnuity = totalContrib;
-        }
-      }
-      const end = fvPV + fvAnnuity;
-      return {
-        startingAmount: pv,
-        totalContributions: totalContrib,
-        totalInterest: Math.max(0, end - pv - totalContrib),
-        endBalance: end,
-      };
-    }
-
     const yearlyData = [];
     for (let i = 1; i <= maxBars; i++) {
       const scaledYear =
         displayYears <= 10 ? i : Math.round((i / maxBars) * displayYears);
-      const res = calcCompound(
+      const res = calculateEndAmountWithCompound(
         startAmt,
         contribution,
         annualRate,
