@@ -44,16 +44,38 @@
   "failedRequests": [],
   "mailchimpRequests": [
    {
+    "how": "GET Script",
     "address": "https://stewardwellcapital.us14.list-manage.com/subscribe/post-json",
-    "sent": {
-     "u": "060d01fcccabd39539e51f425",
-     "id": "f1650c082d",
-     "f_id": "002d5ce1f0",
-     "EMAIL": "visitor@example.com",
-     "FNAME": "Test",
-     "LNAME": "Visitor",
-     "b_060d01fcccabd39539e51f425_f1650c082d": ""
-    }
+    "sent": [
+     [
+      "u",
+      "060d01fcccabd39539e51f425"
+     ],
+     [
+      "id",
+      "f1650c082d"
+     ],
+     [
+      "f_id",
+      "002d5ce1f0"
+     ],
+     [
+      "EMAIL",
+      "visitor@example.com"
+     ],
+     [
+      "FNAME",
+      "Test"
+     ],
+     [
+      "LNAME",
+      "Visitor"
+     ],
+     [
+      "b_060d01fcccabd39539e51f425_f1650c082d",
+      ""
+     ]
+    ]
    }
   ]
  },

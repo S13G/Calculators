@@ -14,8 +14,9 @@
 //
 // Needs Node 22+, an internet connection (the pages load libraries from CDNs) and Chrome, Brave, Edge or
 // Chromium. Set BROWSER_PATH if the browser is not found.
-// Nothing is ever sent to the real mailing list: the calculators' Mailchimp request is faked inside the page,
-// and every request to Mailchimp is also blocked at the network level and only recorded.
+// Nothing is ever sent to the real mailing list. The calculators' Mailchimp request is faked inside the page,
+// and the browser is told to stop and record every request to Mailchimp of any kind (script, fetch, or a plain
+// form post). If the browser refuses that instruction, the check stops instead of carrying on unprotected.
 
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
@@ -270,7 +271,13 @@ async function openTab(port) {
   const nameOf = (url) => (url.startsWith("http://127.0.0.1") ? new URL(url).pathname : url.split("?")[0]);
   socket.onmessage = ({ data }) => {
     const message = JSON.parse(data);
-    if (message.id && waiting.has(message.id)) waiting.get(message.id)(message);
+    if (message.id && waiting.has(message.id)) {
+      const { done, fail, method: sentMethod } = waiting.get(message.id);
+      waiting.delete(message.id);
+      // A refused instruction must stop the run: carrying on could mean running without the Mailchimp block.
+      if (message.error) fail(new Error(`The browser refused ${sentMethod}: ${message.error.message}`));
+      else done(message);
+    }
     const { method, params } = message;
     if (method === "Runtime.exceptionThrown") {
       const details = params.exceptionDetails;
@@ -279,14 +286,17 @@ async function openTab(port) {
     if (method === "Runtime.consoleAPICalled" && params.type === "error") {
       errors.push(`console.error: ${params.args.map((arg) => arg.value ?? arg.description ?? "").join(" ").slice(0, 200)}`);
     }
-    if (method === "Network.requestWillBeSent") {
-      requestUrls.set(params.requestId, params.request.url);
-      if (isMailchimp(params.request.url)) {
-        // "c" and "_" are jQuery's random callback name and cache-buster.
-        const url = new URL(params.request.url);
-        const sent = [...url.searchParams].filter(([name]) => name !== "c" && name !== "_");
-        mailchimpRequests.push({ address: url.origin + url.pathname, sent: Object.fromEntries(sent) });
-      }
+    if (method === "Network.requestWillBeSent") requestUrls.set(params.requestId, params.request.url);
+    if (method === "Fetch.requestPaused") {
+      // Only Mailchimp requests are paused (see Fetch.enable in runScenario). Record what would have gone out,
+      // then fail it.
+      const url = new URL(params.request.url);
+      const posted = new URLSearchParams(params.request.postData || "");
+      // Kept as a list of pairs so a field sent twice would show. "c" and "_" are jQuery's random callback
+      // name and cache-buster.
+      const sent = [...url.searchParams, ...posted].filter(([name]) => name !== "c" && name !== "_");
+      mailchimpRequests.push({ how: `${params.request.method} ${params.resourceType}`, address: url.origin + url.pathname, sent });
+      send("Fetch.failRequest", { requestId: params.requestId, errorReason: "BlockedByClient" }).catch(() => {});
     }
     if (method === "Network.responseReceived" && params.response.status >= 400) {
       failedRequests.push(`${params.response.status} ${nameOf(params.response.url)}`);
@@ -297,8 +307,8 @@ async function openTab(port) {
     }
   };
   const send = (method, params = {}) =>
-    new Promise((done) => {
-      waiting.set(++nextId, done);
+    new Promise((done, fail) => {
+      waiting.set(++nextId, { done, fail, method });
       socket.send(JSON.stringify({ id: nextId, method, params }));
     });
   const run = async (expression) => {
@@ -341,7 +351,7 @@ async function runScenario(scenario, port, origin) {
   try {
     await tab.send("Runtime.enable");
     await tab.send("Network.enable");
-    await tab.send("Network.setBlockedURLs", { urls: ["*list-manage.com*"] });
+    await tab.send("Fetch.enable", { patterns: [{ urlPattern: "*list-manage.com*" }] });
     await tab.send("Page.enable");
     await tab.send("Emulation.setDeviceMetricsOverride", scenario.phone
       ? { width: 390, height: 844, deviceScaleFactor: 1, mobile: true }
